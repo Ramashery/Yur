@@ -1,0 +1,18 @@
+# AliCMS v5.8.3 Core Security Rules
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "^(config\.php|README\.md|\.htaccess)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(backups|cache_i18n)(/|$) - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
